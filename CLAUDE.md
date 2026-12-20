@@ -246,6 +246,14 @@ compares the mean Brier of resolved predictions that HAD it vs those that didn't
 a readable dial to watch as the tournament fills in, not a live weight. Forward-
 looking: predictions made before SIGNALS tagging have no line and are skipped.
 
+**Value-bet toolkit (2026-12, `value.py`):** `footballagents value price|pick|combo|clv|ledger`
+(also `python -m worldcupagents.value`, stdlib only, no network) turns a probability + a
+bookmaker price (decimal / fractional bet365 / American) into a decision: power/Shin de-vig,
+edge, EV, quarter-Kelly stake capped at 3%, combo EV, closing-line value, and a bankroll
+summary of the Top-bets ledger (`/mnt/project-files/apuestas/data.json`). Value gate EV ≥ 5%.
+Ideas re-implemented from machina-sports/sports-skills, football-prediction-skill and
+NikolayAngelov90/betting-agent (no code copied).
+
 **Live market as a judge feature (2026-06):** with `ODDS_API_KEY` set, the judge
 and Final Pundit are shown the **de-vigged bookmaker consensus** (The Odds API,
 averaged across books — `providers/odds_api.py`) + a **Polymarket crowd** win

@@ -939,6 +939,20 @@ def odds(
     console.print(Panel(market_digest(mr), title="📈 Market", border_style="cyan"))
 
 
+@app.command(context_settings={"allow_extra_args": True, "ignore_unknown_options": True,
+                                "help_option_names": []})
+def value(ctx: typer.Context):
+    """Value-bet calculator (no network): de-vig, edge, EV, ¼-Kelly stake, combos,
+    CLV and the bankroll ledger. Run `footballagents value --help` for subcommands.
+
+    \b
+      footballagents value pick 2.10 --prob 0.52 --book 2.10,3.40,3.60 --bank 200
+      footballagents value ledger /mnt/project-files/apuestas/data.json
+    """
+    from worldcupagents.value import main as value_main
+    raise typer.Exit(value_main(list(ctx.args)))
+
+
 @app.command()
 def dossier(
     home: str = typer.Argument(..., help="Home / first team"),
